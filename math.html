@@ -1078,7 +1078,7 @@ window.playCountingEnabled = true;
 })();
 
 function fetchItems() {
-  var cdn = 'https://cdn.jsdelivr.net/gh/learningapi/mathassignments@main/math.json';
+  var cdn = 'https://cdn.jsdelivr.net/gh/schoolcdn/mathassignments@main/math.json';
   return fetch(cdn, { cache: 'no-store' })
     .then(function(r) { if (!r.ok) throw new Error('CDN error ' + r.status); return r.json(); })
     .catch(function(err) {
@@ -1630,7 +1630,7 @@ function fetchItems() {
 
   function loadIntoIframe(url) {
     var iframe = document.getElementById('fg-iframe');
-    var jsonBase = window.BASE_URL || 'https://cdn.jsdelivr.net/gh/learningapi/mathassignments@main';
+    var jsonBase = window.BASE_URL || 'https://cdn.jsdelivr.net/gh/schoolcdn/mathassignments@main';
 
     var needsFetch = url.indexOf(jsonBase) === 0 || /ngrok/i.test(url);
     // gitdelivr / cloudinary still fetched for CORS but no base tag injected
@@ -2589,8 +2589,8 @@ function fetchItems() {
     }
   })();
 
-  // ── JSON CDN base URL (exposed globally for loadIntoIframe) ──────────────
-  var BASE_URL = window.BASE_URL = 'https://cdn.jsdelivr.net/gh/learningapi/mathassignments@main';
+
+  var BASE_URL = window.BASE_URL = 'https://cdn.jsdelivr.net/gh/schoolcdn/mathassignments@main';
 
   fetchItems()
     .then(function(items) {
